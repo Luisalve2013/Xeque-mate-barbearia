@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Área do Cliente</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+margin:0;
+background:#0f0f0f;
+font-family:Poppins,sans-serif;
+color:white;
+}
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:250px;
+height:100vh;
+background:#171717;
+padding:25px;
+box-sizing:border-box;
+}
+
+.sidebar h2{
+color:#d4af37;
+margin-bottom:40px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+text-decoration:none;
+padding:15px;
+border-radius:8px;
+margin-bottom:10px;
+transition:.3s;
+}
+
+.sidebar a:hover{
+background:#d4af37;
+color:black;
+}
+
+.main{
+margin-left:270px;
+padding:40px;
+}
+
+.card{
+background:#1b1b1b;
+padding:25px;
+border-radius:12px;
+margin-bottom:20px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.numero{
+font-size:32px;
+color:#d4af37;
+font-weight:bold;
+}
+
+.botao{
+background:#d4af37;
+color:black;
+padding:12px 20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.botao:hover{
+opacity:.9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>XEQUE MATE</h2>
+
+<a href="perfil.html">🏠 Dashboard</a>
+
+<a href="marcacoes.html">📅 Marcações</a>
+
+<a href="historico.html">⭐ Histórico</a>
+
+<a href="definicoes.html">⚙️ Definições</a>
+
+<a href="#" onclick="logout()">🚪 Terminar Sessão</a>
+
+</div>
+
+<div class="main">
+
+<h1>Bem-vindo, <span id="nomeCliente"></span></h1>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Próxima Marcação</h3>
+
+<div class="numero" id="proxima">
+Sem marcações
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Total de Marcações</h3>
+
+<div class="numero" id="total">
+0
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Pontos Fidelização</h3>
+
+<div class="numero">
+0
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Nova Marcação</h2>
+
+<a href="index.html#marcar">
+<button class="botao">
+
+Marcar Agora
+
+</button>
+</a>
+
+</div>
+
+<div class="card">
+
+<h2>As Minhas Marcações</h2>
+
+<div id="listaMarcacoes">
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const cliente=JSON.parse(localStorage.getItem("clienteLogado"));
+
+if(!cliente){
+
+window.location="login.html";
+
+}
+
+document.getElementById("nomeCliente").innerHTML=cliente.nome;
+
+let marcacoes=JSON.parse(localStorage.getItem("marcacoes"))||[];
+
+let minhas=marcacoes.filter(m=>m.cliente===cliente.email);
+
+document.getElementById("total").innerHTML=minhas.length;
+
+if(minhas.length>0){
+
+document.getElementById("proxima").innerHTML=
+minhas[0].data+" - "+minhas[0].hora;
+
+}
+
+const lista=document.getElementById("listaMarcacoes");
+
+if(minhas.length==0){
+
+lista.innerHTML="<p>Ainda não tens marcações.</p>";
+
+}else{
+
+minhas.forEach(m=>{
+
+lista.innerHTML+=`
+
+<div style="background:#2a2a2a;padding:15px;border-radius:8px;margin-bottom:15px;">
+
+<h3>${m.servico}</h3>
+
+<p>📅 ${m.data}</p>
+
+<p>🕒 ${m.hora}</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+function logout(){
+
+localStorage.removeItem("clienteLogado");
+
+window.location="login.html";
+
+}
+
+</script>
+
+</body>
+</html>

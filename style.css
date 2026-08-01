@@ -1,0 +1,694 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+html{
+    scroll-behavior:smooth;
+}
+
+
+body{
+
+    background:#080808;
+    color:white;
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+
+h1,h2,h3{
+
+    font-family:'Cormorant Garamond',serif;
+
+}
+
+
+a{
+
+    text-decoration:none;
+    color:white;
+
+}
+
+
+
+/* =========================
+   HEADER
+========================= */
+
+
+header{
+
+    position:fixed;
+
+    top:0;
+    width:100%;
+
+    background:rgba(0,0,0,.85);
+
+    z-index:1000;
+
+}
+
+
+
+nav{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:20px 40px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+
+
+.logo{
+
+    color:#c9a45c;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    line-height:20px;
+
+}
+
+
+
+.logo span{
+
+    color:white;
+
+    font-size:18px;
+
+}
+
+
+
+nav ul{
+
+    display:flex;
+
+    gap:30px;
+
+    list-style:none;
+
+}
+
+
+
+nav ul a:hover{
+
+    color:#c9a45c;
+
+}
+
+
+
+/* =========================
+   BOTÕES
+========================= */
+
+
+.botao{
+
+    background:#c9a45c;
+
+    color:black;
+
+    padding:14px 30px;
+
+    border:none;
+
+    cursor:pointer;
+
+    display:inline-block;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+
+
+.botao:hover{
+
+    background:white;
+
+}
+
+
+
+
+
+/* =========================
+   HERO
+========================= */
+
+
+.hero{
+
+
+height:100vh;
+
+
+background:
+
+linear-gradient(
+rgba(0,0,0,.65),
+rgba(0,0,0,.9)
+),
+
+url("assets/hero.png");
+
+
+
+background-size:cover;
+
+background-position:center;
+
+
+display:flex;
+
+align-items:center;
+
+padding:0 10%;
+
+
+}
+
+
+
+.hero-text{
+
+max-width:650px;
+
+}
+
+
+
+.hero-text p{
+
+color:#c9a45c;
+
+letter-spacing:4px;
+
+}
+
+
+
+.hero h1{
+
+font-size:80px;
+
+line-height:1;
+
+margin:25px 0;
+
+}
+
+
+
+.hero span{
+
+color:#ccc;
+
+}
+
+
+
+
+
+/* =========================
+   SEÇÕES
+========================= */
+
+
+section{
+
+padding:100px 8%;
+
+}
+
+
+
+h2{
+
+text-align:center;
+
+font-size:55px;
+
+color:#c9a45c;
+
+margin-bottom:50px;
+
+}
+
+
+
+
+
+/* =========================
+   SOBRE
+========================= */
+
+
+.conteudo{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:50px;
+
+align-items:center;
+
+}
+
+
+
+.conteudo p{
+
+color:#ccc;
+
+line-height:1.8;
+
+margin-bottom:20px;
+
+}
+
+
+
+.conteudo img{
+
+width:100%;
+
+}
+
+
+
+
+
+
+
+/* =========================
+   SERVIÇOS
+========================= */
+
+
+.escuro{
+
+background:#111;
+
+}
+
+
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:30px;
+
+}
+
+
+
+.card{
+
+background:#181818;
+
+padding:40px;
+
+text-align:center;
+
+border:1px solid #222;
+
+transition:.3s;
+
+}
+
+
+
+.card:hover{
+
+transform:translateY(-10px);
+
+border-color:#c9a45c;
+
+}
+
+
+
+.card h3{
+
+font-size:35px;
+
+}
+
+
+
+.card p{
+
+color:#bbb;
+
+margin:20px 0;
+
+}
+
+
+
+.card strong{
+
+color:#c9a45c;
+
+font-size:25px;
+
+}
+
+
+
+
+
+/* =========================
+   GALERIA
+========================= */
+
+
+.galeria{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:20px;
+
+}
+
+
+
+.galeria img{
+
+width:100%;
+
+height:300px;
+
+object-fit:cover;
+
+}
+
+
+
+
+
+/* =========================
+   FORMULÁRIO
+========================= */
+
+
+.marcacao{
+
+background:#111;
+
+text-align:center;
+
+}
+
+
+
+#bookingForm{
+
+
+max-width:500px;
+
+margin:auto;
+
+display:flex;
+
+flex-direction:column;
+
+gap:20px;
+
+
+}
+
+
+
+#bookingForm input,
+#bookingForm select{
+
+
+padding:15px;
+
+background:#222;
+
+border:1px solid #333;
+
+color:white;
+
+font-size:16px;
+
+
+}
+
+
+
+#bookingForm input:focus,
+#bookingForm select:focus{
+
+
+outline:none;
+
+border-color:#c9a45c;
+
+
+}
+
+
+
+
+
+
+
+/* =========================
+   ADMIN
+========================= */
+
+
+.admin{
+
+background:#050505;
+
+text-align:center;
+
+}
+
+
+
+.admin input{
+
+
+padding:15px;
+
+background:#222;
+
+border:1px solid #333;
+
+color:white;
+
+margin:20px;
+
+}
+
+
+
+#listaMarcacoes{
+
+
+margin-top:40px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:20px;
+
+align-items:center;
+
+
+}
+
+
+
+.marcacao-box{
+
+
+background:#171717;
+
+padding:25px;
+
+width:350px;
+
+border:1px solid #333;
+
+text-align:left;
+
+
+}
+
+
+
+.marcacao-box h3{
+
+color:#c9a45c;
+
+}
+
+
+
+.marcacao-box button{
+
+
+margin-top:15px;
+
+padding:10px 20px;
+
+background:red;
+
+color:white;
+
+border:0;
+
+cursor:pointer;
+
+
+}
+
+
+
+
+
+/* =========================
+   CONTACTO
+========================= */
+
+
+#contacto{
+
+text-align:center;
+
+}
+
+
+
+#contacto p{
+
+color:#ccc;
+
+margin:15px;
+
+}
+
+
+
+
+
+/* =========================
+   FOOTER
+========================= */
+
+
+footer{
+
+background:black;
+
+padding:30px;
+
+text-align:center;
+
+color:#777;
+
+}
+
+
+
+
+
+/* =========================
+   MOBILE
+========================= */
+
+
+@media(max-width:900px){
+
+
+nav ul{
+
+display:none;
+
+}
+
+
+
+.hero h1{
+
+font-size:50px;
+
+}
+
+
+
+.conteudo{
+
+grid-template-columns:1fr;
+
+}
+
+
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+
+
+.galeria{
+
+grid-template-columns:1fr;
+
+}
+
+
+}
+.logo{
+    display:flex;
+    align-items:center;
+}
+
+.logo img{
+    height:60px;
+    width:auto;
+    display:block;
+}

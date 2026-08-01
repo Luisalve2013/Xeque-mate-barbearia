@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+
+<meta charset="UTF-8">
+
+<title>As Minhas Marcações</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body style="background:#111;color:white;font-family:Poppins,sans-serif;padding:40px;">
+
+<h1>📅 As Minhas Marcações</h1>
+
+<div id="lista"></div>
+
+<script>
+
+const cliente=JSON.parse(localStorage.getItem("clienteLogado"));
+
+if(!cliente){
+
+window.location="login.html";
+
+}
+
+let marcacoes=JSON.parse(localStorage.getItem("marcacoes"))||[];
+
+let minhas=marcacoes.filter(m=>m.cliente===cliente.email);
+
+const lista=document.getElementById("lista");
+
+if(minhas.length==0){
+
+lista.innerHTML="<h2>Não existem marcações.</h2>";
+
+}else{
+
+minhas.forEach(m=>{
+
+lista.innerHTML+=`
+
+<div style="background:#222;padding:20px;margin-bottom:15px;border-radius:10px;">
+
+<h2>${m.servico}</h2>
+
+<p>📅 ${m.data}</p>
+
+<p>🕒 ${m.hora}</p>
+
+<p style="color:lime;">Confirmada</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

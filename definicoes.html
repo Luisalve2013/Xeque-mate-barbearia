@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Definições</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body style="background:#111;color:white;font-family:Poppins,sans-serif;padding:40px;">
+
+<h1>⚙️ Definições</h1>
+
+<button onclick="logout()">
+
+Terminar Sessão
+
+</button>
+
+<script>
+
+function logout(){
+
+localStorage.removeItem("clienteLogado");
+
+window.location="login.html";
+
+}
+
+</script>
+
+</body>
+
+</html>
